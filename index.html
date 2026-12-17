@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6d4aff">
+  <title>StudyMate — Your study space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="StudyMate home">
+        <span class="brand-mark">S</span><span>Study<span class="brand-light">Mate</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-view="tasks"><span>✓</span> My tasks <b id="navTaskCount">0</b></button>
+        <button class="nav-item" data-view="focus"><span>◷</span> Focus timer</button>
+        <button class="nav-item" data-view="notes"><span>▤</span> Notes</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><div class="tip-icon">✦</div><strong>A little progress adds up.</strong><p>Stay consistent. Your future self will thank you.</p></div>
+        <div class="profile-row"><div class="avatar">SM</div><div><strong>My Study Space</strong><small>Personal workspace</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">S</span> StudyMate</div>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbName">Overview</strong></div>
+        <div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="icon-button" id="themeButton" title="Toggle theme" aria-label="Toggle theme">☼</button></div>
+      </header>
+
+      <section class="page-heading">
+        <div><p class="eyebrow" id="greeting">YOUR PERSONAL STUDY SPACE</p><h1 id="pageTitle">Good to see you<span class="purple-dot">.</span></h1><p class="subheading" id="pageSubtitle">A clear plan makes room for better learning.</p></div>
+        <button class="primary-button" id="quickAddButton">＋ Add a task</button>
+      </section>
+
+      <section class="view active" id="overviewView">
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Tasks to do</span><span class="stat-icon lavender">✓</span></div><strong id="pendingStat">0</strong><small>Keep moving forward</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon mint">✦</span></div><strong id="completedStat">0</strong><small>Every step counts</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Focus minutes</span><span class="stat-icon peach">◷</span></div><strong id="focusStat">0</strong><small>Total time in focus mode</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Study streak</span><span class="stat-icon yellow">♨</span></div><strong id="streakStat">0 days</strong><small>Build your routine</small></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel tasks-panel">
+            <div class="panel-heading"><div><h2>Today's tasks</h2><p>Your next small wins</p></div><button class="text-button" data-go="tasks">View all →</button></div>
+            <div id="todayTasks" class="task-list"></div>
+            <div class="empty-state" id="emptyTasks"><span>✧</span><strong>Your list is clear</strong><p>Add a task to make today count.</p></div>
+          </section>
+          <section class="panel progress-panel">
+            <div class="panel-heading"><div><h2>Daily progress</h2><p>A little at a time</p></div><span class="progress-badge" id="progressPercent">0%</span></div>
+            <div class="progress-ring-wrap"><div class="progress-ring" id="progressRing"><div><strong id="progressNumber">0%</strong><small>completed</small></div></div></div>
+            <p class="progress-caption" id="progressCaption">Start with one task. You've got this!</p>
+            <button class="soft-button full-width" data-go="focus">Start a focus session <span>→</span></button>
+          </section>
+        </div>
+        <section class="panel quote-panel"><span class="quote-mark">“</span><div><strong>Focus on progress, not perfection.</strong><p>Small, consistent efforts create meaningful results.</p></div><span class="quote-spark">✦</span></section>
+      </section>
+
+      <section class="view" id="tasksView">
+        <section class="panel">
+          <div class="panel-heading"><div><h2>My tasks</h2><p>Capture it, plan it, finish it.</p></div><button class="primary-button small" id="taskPageAdd">＋ New task</button></div>
+          <div class="filter-row"><button class="filter-chip selected" data-filter="all">All</button><button class="filter-chip" data-filter="pending">To do</button><button class="filter-chip" data-filter="done">Completed</button></div>
+          <div id="allTasks" class="task-list"></div>
+          <div class="empty-state" id="allTasksEmpty"><span>✧</span><strong>No tasks here yet</strong><p>Add a task and it will appear here.</p></div>
+        </section>
+      </section>
+
+      <section class="view" id="focusView">
+        <div class="focus-layout">
+          <section class="panel focus-panel">
+            <p class="eyebrow">POMODORO TIMER</p><h2>Make space for focus.</h2><p class="muted">One thing at a time. Take a breath and begin.</p>
+            <div class="timer-ring"><div><strong id="timerDisplay">25:00</strong><small id="timerMode">FOCUS SESSION</small></div></div>
+            <div class="timer-controls"><button class="primary-button" id="timerStart">Start focus</button><button class="soft-button" id="timerReset">Reset</button></div>
+            <div class="timer-presets"><button class="preset active" data-minutes="25">Focus · 25m</button><button class="preset" data-minutes="5">Short break · 5m</button><button class="preset" data-minutes="15">Long break · 15m</button></div>
+          </section>
+          <aside class="panel focus-side"><span class="side-icon">✦</span><h3>Make it count</h3><p>Put distractions aside, choose one task, and give it your full attention until the timer ends.</p><div class="focus-tip"><strong>Today's reminder</strong><p>You don't have to do everything at once. Just start.</p></div><div class="session-total"><span>Focus minutes completed</span><strong id="focusTotalSide">0</strong></div></aside>
+        </div>
+      </section>
+
+      <section class="view" id="notesView">
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Quick notes</h2><p>Keep useful thoughts close.</p></div></div>
+          <form id="noteForm" class="note-form"><input id="noteInput" type="text" maxlength="180" placeholder="Write a note or reminder..." required><button class="primary-button small" type="submit">Save note</button></form>
+          <div id="notesList" class="notes-grid"></div>
+          <div class="empty-state" id="emptyNotes"><span>▤</span><strong>No notes yet</strong><p>Your saved notes will show up here.</p></div>
+        </section>
+      </section>
+      <footer class="footer">Made for better study days <span>✦</span> StudyMate</footer>
+    </main>
+  </div>
+
+  <dialog id="taskDialog" class="task-dialog">
+    <form id="taskForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">NEW TASK</p><h2>What do you want to do?</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="Close">×</button></div>
+      <label for="taskTitle">Task name</label><input id="taskTitle" type="text" maxlength="90" placeholder="e.g. Revise database concepts" required>
+      <div class="form-two"><div><label for="taskSubject">Subject</label><input id="taskSubject" type="text" maxlength="35" placeholder="e.g. DBMS"></div><div><label for="taskDate">Due date</label><input id="taskDate" type="date"></div></div>
+      <label for="taskPriority">Priority</label><select id="taskPriority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select>
+      <button class="primary-button full-width dialog-submit" type="submit">Add task</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
